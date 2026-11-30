@@ -85,6 +85,7 @@ def write_seo_files():
     print('wrote sitemap.xml robots.txt')
 
 def phone_img(src, alt, lazy=True):
+    src = src.split('/')[-1]
     ld = ' loading="lazy"' if lazy else ''
     return f'<div class="phone shot-img"><img src="assets/screenshots/{src}" alt="{alt}"{ld}></div>'
 
@@ -113,7 +114,7 @@ def posts(items, pill):
 def legal_blocks(items):
     out = []
     for b in items:
-        if 'list' in b:
+        if b.get('list'):
             lis = '\n'.join(f'<li>{x}</li>' for x in b['list'])
             out.append(f'<div class="legal"><h3>{b["title"]}</h3><ul>\n{lis}\n</ul></div>')
         else:

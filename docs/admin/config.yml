@@ -4,6 +4,7 @@ backend:
   branch: main
 site_url: https://abdoserag20.github.io/workpilot-app/
 media_folder: website/assets/screenshots
+public_folder: assets/screenshots
 publish_mode: simple
 collections:
 - name: site_ar
@@ -152,8 +153,8 @@ collections:
         widget: list
         fields:
         - name: img
-          label: اسم ملف الصورة
-          widget: string
+          label: الصورة
+          widget: image
         - name: alt
           label: النص البديل alt
           widget: string
@@ -313,8 +314,8 @@ collections:
         widget: list
         fields:
         - name: img
-          label: اسم ملف الصورة
-          widget: string
+          label: الصورة
+          widget: image
         - name: caption
           label: الشرح
           widget: string
