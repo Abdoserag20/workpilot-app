@@ -141,3 +141,8 @@ footer a:hover{color:var(--amber)}
 .nav .langsw{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px;font-weight:700;color:#fff;text-decoration:none}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber,#FAB500);outline-offset:2px}
 button{font-family:inherit}
+
+/* real screenshots inside the phone frame */
+.phone.shot-img{padding:0;overflow:hidden;aspect-ratio:9/20;height:auto}
+.phone.shot-img::before{display:none}
+.phone.shot-img img{width:100%;height:100%;object-fit:cover;display:block}

@@ -67,7 +67,11 @@ def page(fname, ar_name, title, desc, body, active):
     open(os.path.join(D, fname), 'w', encoding='utf-8').write(html)
     print('wrote en/' + fname)
 
-PHONE = '''<div class="phone"><div class="ph-label"><b>Real app screenshot</b>A screenshot from the actual 1.0.2 build will be placed here during development</div></div>'''
+def phone_img(src, alt, lazy=True):
+    ld = ' loading="lazy"' if lazy else ''
+    return f'<div class="phone shot-img"><img src="../assets/screenshots/{src}" alt="{alt}"{ld}></div>'
+
+PHONE = phone_img('home.jpg', 'WorkPilot home dashboard from version 1.0.2', lazy=False)
 
 I = {
  'calc':'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3M8 19h8"/></svg>',
@@ -149,11 +153,11 @@ home_body = f'''
 <section style="background:var(--navy3)"><div class="wrap">
 <p class="kicker">From inside the app</p>
 <h2>Real screens, not stock images</h2>
-<p class="sub">A gallery of the actual 1.0.2 interfaces. Final shots are taken from the app itself during development.</p>
+<p class="sub">A gallery of the actual 1.0.2 interfaces. Every shot is taken from the app itself.</p>
 <div class="shots">
-<figure class="shot">{PHONE}<figcaption>Projects screen</figcaption></figure>
-<figure class="shot">{PHONE}<figcaption>Job items and pricing</figcaption></figure>
-<figure class="shot">{PHONE}<figcaption>The final quotation</figcaption></figure>
+<figure class="shot">{phone_img('projects-list.jpg', 'Projects screen in WorkPilot')}<figcaption>Projects screen</figcaption></figure>
+<figure class="shot">{phone_img('pricing.jpg', 'Pricing method in WorkPilot')}<figcaption>Job items and pricing</figcaption></figure>
+<figure class="shot">{phone_img('pdf-quote.jpg', 'Final PDF quotation in WorkPilot')}<figcaption>The final quotation</figcaption></figure>
 </div>
 <div style="text-align:center;margin-top:26px"><a class="btn ghost" href="gallery.html">Full gallery</a></div>
 </div></section>
@@ -263,8 +267,29 @@ how_body = f'''
 page('how.html','how.html','How WorkPilot works','A step-by-step walkthrough of WorkPilot from creating a project to producing a PDF quotation.',how_body,'how.html')
 
 # ============ GALLERY ============
-shots = ''.join(f'<figure class="shot">{PHONE}<figcaption>{c}</figcaption></figure>' for c in
- ['Home screen and projects','Creating a new project','Job items','Point pricing','Settings: margin and markup','PDF quotation','PDF or Excel reports','Calendar and reminders','Account and sync'])
+GALLERY = [
+ ('home.jpg','Home dashboard'),
+ ('sections.jpg','All sections in one place'),
+ ('new-project.jpg','Creating a new project'),
+ ('projects-list.jpg','Projects list'),
+ ('projects-table.jpg','Projects table'),
+ ('project-tracking.jpg','Project tracking vs costs'),
+ ('pricing.jpg','Pricing method: margin or markup'),
+ ('materials.jpg','Materials library'),
+ ('quote-view.jpg','Quotation inside the app'),
+ ('quote-items.jpg','Quotation items'),
+ ('pdf-quote.jpg','Final PDF quotation'),
+ ('calc.jpg','Electrical calculation tools'),
+ ('finance.jpg','Finance and expenses'),
+ ('workers.jpg','Workers management'),
+ ('suppliers.jpg','Suppliers'),
+ ('purchases.jpg','Purchases'),
+ ('work-orders.jpg','Work orders'),
+ ('calendar.jpg','Calendar'),
+ ('tasks.jpg','Tasks and reminders'),
+ ('settings.jpg','Settings'),
+]
+shots = ''.join(f'<figure class="shot">{phone_img(img, cap)}<figcaption>{cap}</figcaption></figure>' for img, cap in GALLERY)
 gallery_body = f'''
 <div class="phero"><div class="wrap">
 <span class="badge">Real interfaces from version 1.0.2</span>

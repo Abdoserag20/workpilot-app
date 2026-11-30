@@ -82,7 +82,11 @@ def write_seo_files():
         'User-agent: *\nAllow: /\nSitemap: ' + SITE_URL + '/sitemap.xml\n')
     print('wrote sitemap.xml robots.txt')
 
-PHONE = '''<div class="phone"><div class="ph-label"><b>لقطة حقيقية من التطبيق</b>تُدرج هنا لقطة شاشة من نسخة 1.0.2 الفعلية في مرحلة التطوير</div></div>'''
+def phone_img(src, alt, lazy=True):
+    ld = ' loading="lazy"' if lazy else ''
+    return f'<div class="phone shot-img"><img src="assets/screenshots/{src}" alt="{alt}"{ld}></div>'
+
+PHONE = phone_img('home.jpg', 'الشاشة الرئيسية لتطبيق WorkPilot من الإصدار 1.0.2', lazy=False)
 
 I = {
  'calc':'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3M8 19h8"/></svg>',
@@ -164,11 +168,11 @@ home_body = f'''
 <section style="background:var(--navy3)"><div class="wrap">
 <p class="kicker">من قلب التطبيق</p>
 <h2>لقطات حقيقية، مش صور دعائية</h2>
-<p class="sub">معرض الواجهات الفعلية لنسخة 1.0.2. اللقطات النهائية تتاخد من التطبيق نفسه في مرحلة التطوير.</p>
+<p class="sub">معرض الواجهات الفعلية لنسخة 1.0.2. كل لقطة مأخوذة من التطبيق نفسه.</p>
 <div class="shots">
-<figure class="shot">{PHONE}<figcaption>شاشة المشاريع</figcaption></figure>
-<figure class="shot">{PHONE}<figcaption>بنود الشغلانة والتسعير</figcaption></figure>
-<figure class="shot">{PHONE}<figcaption>عرض السعر النهائي</figcaption></figure>
+<figure class="shot">{phone_img('projects-list.jpg', 'شاشة المشاريع في WorkPilot')}<figcaption>شاشة المشاريع</figcaption></figure>
+<figure class="shot">{phone_img('pricing.jpg', 'شاشة طريقة التسعير في WorkPilot')}<figcaption>بنود الشغلانة والتسعير</figcaption></figure>
+<figure class="shot">{phone_img('pdf-quote.jpg', 'عرض السعر النهائي PDF في WorkPilot')}<figcaption>عرض السعر النهائي</figcaption></figure>
 </div>
 <div style="text-align:center;margin-top:26px"><a class="btn ghost" href="gallery.html">المعرض الكامل</a></div>
 </div></section>
@@ -279,8 +283,29 @@ how_body = f'''
 page('how.html','كيف يعمل WorkPilot | ورك بايلوت','شرح خطوة بخطوة لاستخدام تطبيق WorkPilot من إنشاء المشروع حتى إخراج عرض السعر PDF.',how_body,'how.html')
 
 # ============ GALLERY ============
-shots = ''.join(f'<figure class="shot">{PHONE}<figcaption>{c}</figcaption></figure>' for c in
- ['الشاشة الرئيسية والمشاريع','إنشاء مشروع جديد','بنود الشغلانة','تسعير النقاط','الإعدادات: الهامش والإضافة','عرض السعر PDF','التقارير PDF أو Excel','التقويم والتذكيرات','الحساب والمزامنة'])
+GALLERY = [
+ ('home.jpg','الشاشة الرئيسية'),
+ ('sections.jpg','كل الأقسام في مكان واحد'),
+ ('new-project.jpg','إنشاء مشروع جديد'),
+ ('projects-list.jpg','قائمة المشاريع'),
+ ('projects-table.jpg','جدول المشاريع'),
+ ('project-tracking.jpg','متابعة المشروع والمقارنة بالتكاليف'),
+ ('pricing.jpg','طريقة التسعير: هامش أو زيادة على التكلفة'),
+ ('materials.jpg','مكتبة الخامات'),
+ ('quote-view.jpg','عرض السعر داخل التطبيق'),
+ ('quote-items.jpg','بنود عرض السعر'),
+ ('pdf-quote.jpg','عرض السعر PDF النهائي'),
+ ('calc.jpg','الأدوات الفنية لحسابات الكهرباء'),
+ ('finance.jpg','المالية والمصروفات'),
+ ('workers.jpg','إدارة العمالة'),
+ ('suppliers.jpg','الموردون'),
+ ('purchases.jpg','المشتريات'),
+ ('work-orders.jpg','أوامر الشغل'),
+ ('calendar.jpg','التقويم'),
+ ('tasks.jpg','المهام والتذكيرات'),
+ ('settings.jpg','الإعدادات'),
+]
+shots = ''.join(f'<figure class="shot">{phone_img(img, cap)}<figcaption>{cap}</figcaption></figure>' for img, cap in GALLERY)
 gallery_body = f'''
 <div class="phero"><div class="wrap">
 <span class="badge">واجهات حقيقية من الإصدار 1.0.2</span>
