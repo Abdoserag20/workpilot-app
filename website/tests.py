@@ -72,6 +72,14 @@ check(os.path.exists(os.path.join(D,'robots.txt')), 'robots.txt exists')
 sm = read('sitemap.xml')
 check(sm.count('<url>') == 22, 'sitemap lists 22 urls (11 ar + 11 en)')
 
+# 9. regression: blocks whose YAML has an empty `list: []` (Sveltia serializes these)
+# must not emit empty list markup on the built pages
+for base in ['', 'en/']:
+    for p in PAGES:
+        h = read(base+p)
+        check(re.search(r'<ul>\s*</ul>', h) is None, base+p+': no empty <ul>')
+        check(re.search(r'<ol>\s*</ol>', h) is None, base+p+': no empty <ol>')
+
 print()
 print('RESULT:', 'ALL PASS' if not fail else '%d FAILURES' % len(fail))
 sys.exit(1 if fail else 0)
