@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdoserag20.github.io/workpilot-app/sitemap.xml

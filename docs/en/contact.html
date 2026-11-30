@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact WorkPilot</title>
+<meta name="description" content="Reach the WorkPilot team: message form, official email, and official account links.">
+<meta property="og:title" content="Contact WorkPilot">
+<meta property="og:description" content="Reach the WorkPilot team: message form, official email, and official account links.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="ar" href="../contact.html">
+<link rel="alternate" hreflang="en" href="contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header><nav class="nav" aria-label="Main navigation">
+<a class="brand" href="index.html"><img src="../assets/logo.png" alt="WorkPilot logo"><span>WorkPilot<small>ورك بايلوت</small></span></a>
+<div class="navlinks"><a href="index.html" class="">Home</a><a href="features.html" class="">Features</a><a href="how.html" class="">How it works</a><a href="gallery.html" class="">Gallery</a><a href="about.html" class="">About</a><a href="faq.html" class="">FAQ</a><a href="reviews.html" class="">Reviews</a><a href="blog.html" class="">Blog</a><a href="contact.html" class="on"aria-current=page>Contact</a></div>
+<a class="langsw" href="../contact.html" hreflang="ar" lang="ar">عربي</a>
+<a class="nav-cta" href="index.html#download">Download the app</a>
+</nav></header>
+<main id="main">
+
+<div class="phero"><div class="wrap">
+<span class="badge">Fast replies</span>
+<h1>Contact us</h1>
+<p class="lead">A question, a suggestion, or a complaint? Send it and we will reply.</p>
+</div></div>
+<section style="padding-top:20px"><div class="wrap">
+<div class="grid g2" style="align-items:start">
+<form class="contact" style="margin-top:0" id="wp-contact">
+<div><label>Name</label><input type="text" name="name" required placeholder="Your name"></div>
+<div><label>Phone or email</label><input type="text" name="contact" required placeholder="So we can reply to you"></div>
+<div><label>Your message</label><textarea name="message" required placeholder="Write your question, suggestion or complaint..."></textarea></div>
+<div class="h-captcha" data-captcha="true"></div>
+<button class="btn" type="submit" id="wp-contact-btn">Send the message</button>
+<p id="wp-contact-status" class="fineprint" role="status"></p>
+<p class="fineprint">Messages reach WorkPilot's team directly at the official email. Your data is only used to reply to you and is never shared with anyone.</p>
+</form>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+document.getElementById('wp-contact').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var st = document.getElementById('wp-contact-status');
+  var btn = document.getElementById('wp-contact-btn');
+  btn.disabled = true; st.textContent = 'Sending...';
+  var data = {
+    access_key: '5b66b977-0e0f-4ee6-9cd1-35c536ab756a',
+    subject: 'New contact form message - WorkPilot site (EN)',
+    from_name: 'WorkPilot Contact Form',
+    botcheck: false,
+    name: this.name.value,
+    contact: this.contact.value,
+    message: this.message.value
+  };
+  var cap = document.querySelector('[name=h-captcha-response]');
+  if (cap && cap.value) data['h-captcha-response'] = cap.value;
+  try {
+    var r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(data)
+    });
+    var j = await r.json();
+    if (j.success) {
+      st.textContent = 'Done, your message arrived. We will reply as soon as possible.';
+      this.reset();
+    } else {
+      st.textContent = 'Something went wrong sending. Try again or email us directly.';
+    }
+  } catch (err) {
+    st.textContent = 'Sending needs internet. Try again or email us directly.';
+  }
+  btn.disabled = false;
+});
+</script>
+<div>
+<div class="legal"><h3>Official email</h3><p>abdoserag100@gmail.com</p></div>
+<div class="legal"><h3>Our official accounts</h3>
+<p>TikTok: tiktok.com/@work.pilot2<br>Instagram: instagram.com/workpilot.app<br>Facebook: the WorkPilot ورك بايلوت page<br>Telegram: the WorkPilot channel (soon)<br>YouTube: <a href="https://youtube.com/@pyramidthefourth5688" target="_blank" rel="noopener">Kahraba Pyramid channel</a> — educational content in the field with its own identity, separate from the app</p></div>
+<div class="legal"><h3>A suggestion or complaint?</h3><p>The same form receives suggestions and complaints, and every message is reviewed personally.</p></div>
+</div>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><div class="fgrid">
+<div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="WorkPilot logo"><span>WorkPilot<small>ورك بايلوت</small></span></a>
+<p style="color:var(--ink2);font-size:14px;margin-top:10px">An Arabic app for pricing electrical work and producing professional quotations. Egypt and the Gulf.</p><div class="social">
+<a href="https://www.tiktok.com/@work.pilot2" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 5.8a5.1 5.1 0 0 1-3.4-4.1V1h-3.6v13.7a2.9 2.9 0 1 1-2-2.7V8.3a6.5 6.5 0 1 0 5.6 6.4V7.7a8.6 8.6 0 0 0 4.9 1.5V5.6c-.5 0-1 .1-1.5.2z"/></svg></a>
+<a href="https://www.instagram.com/workpilot.app/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+<a href="https://www.facebook.com/profile.php?id=61596721095571" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"/></svg></a>
+</div></div>
+<div><h4>Site</h4><a href="features.html">Features</a><a href="how.html">How it works</a><a href="gallery.html">App gallery</a><a href="blog.html">Blog</a></div>
+<div><h4>Support</h4><a href="faq.html">FAQ</a><a href="reviews.html">User reviews</a><a href="contact.html">Contact us</a></div>
+<div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
+</div><p class="copy">WorkPilot ورك بايلوت · All rights reserved · Contact: abdoserag100@gmail.com</p>
+</div></footer>
+</body>
+</html>

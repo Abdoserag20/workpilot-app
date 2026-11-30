@@ -3,7 +3,7 @@
 import os
 D = os.path.dirname(os.path.abspath(__file__))
 # Set to the final public origin before deploy; used for canonical/hreflang/sitemap.
-SITE_URL = 'https://SITE-DOMAIN-PENDING.invalid'
+SITE_URL = 'https://abdoserag20.github.io/workpilot-app'
 
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">'
 
