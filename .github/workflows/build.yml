@@ -1,0 +1,49 @@
+name: Build website
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: website-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps
+        run: pip install pyyaml
+      - name: Build AR + EN pages
+        run: |
+          cd website
+          python3 build.py
+          python3 build_en.py
+      - name: Run site tests
+        run: |
+          cd website
+          python3 tests.py
+      - name: Sync build output to docs/
+        run: |
+          cd website
+          cp -f *.html ../docs/
+          cp -f style.css robots.txt sitemap.xml ../docs/
+          cp -f en/*.html ../docs/en/
+          cp -rf assets/* ../docs/assets/
+      - name: Commit rebuilt docs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          if git diff --cached --quiet; then
+            echo 'no changes to docs/'
+          else
+            git commit -m 'chore: rebuild site from content'
+            git push
+          fi

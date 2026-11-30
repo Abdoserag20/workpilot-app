@@ -1,0 +1,378 @@
+home:
+  badge: An Arabic app for electricians and contractors
+  title_html: Price your work <em>right</em>,<br>from the first time
+  lead_html: WorkPilot records your job items (materials, labor, transport, waste allowance), calculates the real cost and your margin, and produces a tidy <b>PDF quotation</b> you can hand to the client
+    with confidence. Works <b>fully offline</b>, with your data synced to your account.
+  cta_download: Download WorkPilot free
+  cta_features: Explore the features
+  mini1: Android
+  mini2: Works without internet
+  mini3: Free for now
+  stat1_label: App downloads
+  stat1_note: A real counter from the official download record (GitHub Releases); it counts downloads, not users
+  stat2_value: 1.0.2
+  stat2_label: Current version
+  stat2_note: Android, direct APK install
+  stat3_value: 100%
+  stat3_label: Works offline
+  stat3_note: Sync is optional when you have internet
+  problem_kicker: The problem
+  problem_title: Paper gets lost, and the numbers get messy
+  problem_sub: Every electrician who prices on paper or in his head knows the moment he discovers a forgotten item ate the whole job's profit.
+  problem_cards:
+  - icon: list
+    title: Items get forgotten
+    text: Transport, waste allowance and small expenses get lost in the noise, and they are what eats the profit.
+  - icon: money
+    title: The margin is guessed
+    text: A cut of the sale price or a markup on cost? Mixing them up loses money or scares the client away.
+  - icon: pdf
+    title: The quote does not look the part
+    text: A handwritten quote weakens your position with the client, even when your work is excellent.
+  solution_kicker: The solution
+  solution_title: WorkPilot sets the math straight from the first item
+  solution_sub: Everything in the current 1.0.2 build, with no promises of features that do not exist yet.
+  solution_cards:
+  - icon: calc
+    title: Point-based pricing
+    text: Count switches and sockets the familiar point system way, with items repeated easily.
+  - icon: list
+    title: Every item in one place
+    text: Materials, labor, transport and waste allowance. Record them once and no item is forgotten.
+  - icon: money
+    title: Your margin, set right
+    text: Set your cut of the sale price or a markup on cost, and the app shows you the difference.
+  - icon: pdf
+    title: PDF quotation
+    text: Produce a tidy PDF that matches your on-screen numbers, ready to send to the client.
+  - icon: chart
+    title: Estimated vs actual
+    text: Compare the estimated cost with the actual one and see the difference from recorded costs honestly.
+  - icon: sync
+    title: Account and sync
+    text: Your work is saved on your phone and synced to your account, with a calendar and reminders for your projects.
+  solution_link: All features in detail
+  steps_kicker: How it works
+  steps_title: From the first item to the quotation in 4 steps
+  steps_sub: A practical example of an apartment job, exactly as it happens in the app.
+  steps:
+  - title: Create the project
+    text: Name the job and record its basic details, and it is added to the calendar and reminders.
+  - title: Add the items
+    text: Materials, labor, transport and waste allowance, with points counted and a price per point.
+  - title: Set your margin
+    text: Choose a cut of the sale price or a markup on cost, and apply a discount if you like.
+  - title: Produce the PDF quotation
+    text: A tidy file that matches your numbers, sent to the client and kept in your reports.
+  steps_link: See the full walkthrough
+  shots_kicker: From inside the app
+  shots_title: Real screens, not stock images
+  shots_sub: A gallery of the actual 1.0.2 interfaces. Every shot is taken from the app itself.
+  shots:
+  - img: projects-list.jpg
+    alt: Projects screen in WorkPilot
+    caption: Projects screen
+  - img: pricing.jpg
+    alt: Pricing method in WorkPilot
+    caption: Job items and pricing
+  - img: pdf-quote.jpg
+    alt: Final PDF quotation in WorkPilot
+    caption: The final quotation
+  hero_alt: WorkPilot home dashboard from version 1.0.2
+  shots_link: Full gallery
+  reviews_kicker: User reviews
+  reviews_title: Real experiences, coming soon
+  reviews_empty_b: No published reviews yet
+  reviews_empty_text: The first testing cohort is still being prepared. Any review published here will come from a real user, after WorkPilot's team checks it. No fake reviews, that is a rule.
+  reviews_link: Share your experience
+  blog_kicker: Blog
+  blog_title: Pricing tips from the workshop floor
+  blog_sub: Specialized articles on pricing electrical work and managing project costs.
+  soon_pill: Soon
+  blog_posts:
+  - tag: Pricing
+    title: How do you price a point in electrical work?
+    text: A practical explanation of the point unit and how it is counted in the items.
+  - tag: Accounting
+    title: Margin vs markup on cost
+    text: With a simple numeric example, and why mixing them up loses money.
+  - tag: Tips
+    title: Items that get forgotten and eat your profit
+    text: Transport, waste allowance and small expenses, and how to record them.
+  blog_link: All articles
+  band_title: Ready to price your work right?
+  band_sub: Download WorkPilot free on your Android phone and work offline from day one.
+  band_btn: Download WorkPilot free
+  meta_title: WorkPilot - Price your electrical work right
+  meta_desc: 'An Arabic app for electricians and contractors: record items, calculate the real cost, and produce a tidy PDF quotation. Works fully offline.'
+  schema_desc: Arabic app for pricing electrical work and producing professional PDF quotations. Works fully offline.
+features:
+  badge: All of this exists in the current build
+  title: WorkPilot features
+  lead: The actual functions of version 1.0.2, with no feature that does not exist or is untested.
+  cards:
+  - icon: calc
+    title: Electrical work cost estimating
+    text: Build a full estimate for the job before you start, item by item, without paper or memorizing.
+  - icon: bolt
+    title: Point-based pricing
+    text: Switches and sockets are counted with the point system known among electricians, and repeated automatically in items.
+  - icon: list
+    title: Materials cost
+    text: Record every material with its price and quantity, and the app totals the items cost.
+  - icon: money
+    title: Labor cost
+    text: Add your labor charge to each item or to the whole job, so it is in the math from the start.
+  - icon: list
+    title: Transport and expenses
+    text: A separate item for transport and side expenses so they never fall out of the calculation.
+  - icon: chart
+    title: Waste allowance
+    text: The waste percentage is calculated and shown in the cost instead of quietly eating your profit.
+  - icon: money
+    title: Profit margin
+    text: A cut of the sale price (margin) or a percentage on cost (markup), with the difference explained in settings.
+  - icon: pdf
+    title: Discounts
+    text: Apply a discount to the final quote without scrambling the numbers.
+  - icon: pdf
+    title: Professional PDF quotations
+    text: A tidy PDF file matching your on-screen numbers, ready to send or print for the client.
+  - icon: chart
+    title: Estimated vs actual
+    text: Compare estimated and actual cost, and see the difference from recorded costs clearly.
+  - icon: list
+    title: Project organization
+    text: Every job has a project with its data and reports, plus a calendar and reminders.
+  - icon: sync
+    title: Account, sync and deletion
+    text: Sign in with email and password, cloud sync, and the ability to delete your account.
+  band_title: Want to see them yourself?
+  band_sub: Download the app and try every feature on a real job.
+  band_btn: Download WorkPilot free
+  meta_title: WorkPilot features
+  meta_desc: 'All actual WorkPilot features in the current version: point pricing, materials, labor, waste allowance, profit margin, discounts, PDF quotes, reports.'
+how:
+  badge: A visual step-by-step walkthrough
+  title: How does WorkPilot work?
+  lead: From entering the first item until the final quotation reaches the client. Final shots are taken from the actual 1.0.2 build.
+  steps:
+  - title: Sign in or create an account
+    text: With your email and password. The app works offline; the account lets you sync your work.
+  - title: Create your project
+    text: 'Name the job (example: wiring a 3-bedroom apartment) and record its details. It is added to the calendar and reminders.'
+  - title: Add items and calculate
+    text: Materials, labor, transport, waste allowance, and points with their count and price. The app keeps the running total.
+  - title: Set your margin or discount
+    text: Choose a cut of the sale price or a markup on cost from settings, and apply a discount if agreed.
+  - title: Produce the PDF quotation
+    text: A tidy file matching your screen, sent to the client or printed. After the job, compare estimated with actual.
+  band_title: That simple? That simple.
+  band_sub: Try it on your next job.
+  band_btn: Download WorkPilot free
+  meta_title: How WorkPilot works
+  meta_desc: A step-by-step walkthrough of WorkPilot from creating a project to producing a PDF quotation.
+gallery:
+  badge: Real interfaces from version 1.0.2
+  title: App gallery
+  lead: Every shot here is from the actual app. No image may suggest an interface or function that does not exist.
+  items:
+  - img: home.jpg
+    caption: Home dashboard
+  - img: sections.jpg
+    caption: All sections in one place
+  - img: new-project.jpg
+    caption: Creating a new project
+  - img: projects-list.jpg
+    caption: Projects list
+  - img: projects-table.jpg
+    caption: Projects table
+  - img: project-tracking.jpg
+    caption: Project tracking vs costs
+  - img: pricing.jpg
+    caption: 'Pricing method: margin or markup'
+  - img: materials.jpg
+    caption: Materials library
+  - img: quote-view.jpg
+    caption: Quotation inside the app
+  - img: quote-items.jpg
+    caption: Quotation items
+  - img: pdf-quote.jpg
+    caption: Final PDF quotation
+  - img: calc.jpg
+    caption: Electrical calculation tools
+  - img: finance.jpg
+    caption: Finance and expenses
+  - img: workers.jpg
+    caption: Workers management
+  - img: suppliers.jpg
+    caption: Suppliers
+  - img: purchases.jpg
+    caption: Purchases
+  - img: work-orders.jpg
+    caption: Work orders
+  - img: calendar.jpg
+    caption: Calendar
+  - img: tasks.jpg
+    caption: Tasks and reminders
+  - img: settings.jpg
+    caption: Settings
+  meta_title: WorkPilot app gallery
+  meta_desc: Real screenshots from the current WorkPilot interfaces.
+about:
+  badge: Our story
+  title: About us
+  lead: WorkPilot was built from inside the workshop, for the electrician and the small contractor.
+  blocks:
+  - title: Who we are
+    text: 'WorkPilot is an Arabic Android app developed by an Egyptian electrician who knows the problem from the inside: guesswork pricing, forgotten items, and quotations that do not look the part. The
+      app is made for electricians, small contractors and technicians in Egypt and the Gulf.'
+  - title: Our mission
+    text: 'To make pricing electrical work a clear calculation instead of a guess: every item recorded, the real cost in front of you, your margin computed right, and a quotation that reflects your professional
+      work.'
+  - title: Our vision
+    text: To become the essential tool in the pocket of every electrician and small contractor in the Arab world, then expand the same idea to other trades once it is proven with electricians.
+  - title: Our rules with the user
+    list:
+    - We never announce a feature before it exists and is actually tested.
+    - No fake reviews and no made-up user numbers.
+    - The app works fully offline; syncing is your choice.
+    - Your data is yours, and you can delete your account from inside the app.
+  meta_title: About WorkPilot
+  meta_desc: 'Meet WorkPilot: an Arabic app for pricing electrical work, its mission, vision and rules with the user.'
+faq:
+  badge: Answers from the current build
+  title: Frequently asked questions
+  lead: Every answer here is verified against the actual 1.0.2 build, with no guessing about privacy or pricing.
+  items:
+  - q: What is WorkPilot?
+    a: 'An Arabic Android app for pricing electrical work: it records job items (materials, labor, transport, waste allowance), calculates the real cost and margin, and produces a tidy PDF quotation.'
+  - q: Who can use it?
+    a: Any electrician, small contractor or technician who wants to price work correctly and organize projects. The app is fully in Arabic and simple to use.
+  - q: How does it help an electrician?
+    a: It prevents forgotten items, counts waste allowance and transport inside the cost, and sets the margin right, so the quote you give the client is built on real math, not a guess.
+  - q: Does it suit contractors?
+    a: Yes. You can organize multiple projects, compare estimated with actual cost, and export PDF or Excel reports for each job.
+  - q: How is a quotation made?
+    a: You create a project, add items and points, set your margin (a cut of the sale price or a markup on cost), and with one tap a PDF quote matching your on-screen numbers comes out.
+  - q: Can it be used without internet?
+    a: Yes, the app works fully offline. Your data is saved on your device, and when you are back online you can sync it to your account.
+  - q: Is user data kept safe?
+    a: Your data is saved on your device first, and synced to your account if you enable sync. You can delete your account and data from inside the app. Details are on the privacy policy page.
+  - q: Is the app free or paid?
+    a: Free for now during launch. If that ever changes, it will be announced clearly in advance.
+  - q: How do I reach support?
+    a: Through the contact page on this site, at abdoserag100@gmail.com, or on our social media accounts.
+  meta_title: WorkPilot FAQ
+  meta_desc: 'Answers to common questions about WorkPilot: offline use, data storage, pricing, and making quotations.'
+reviews:
+  badge: Real reviews only
+  title: User reviews and experiences
+  lead: 'A fixed rule: no review is published here unless it comes from a real user, after WorkPilot''s team approves it.'
+  empty_b: No published reviews yet
+  empty_text: The first testing cohort is still being prepared. If you have tried WorkPilot, share your honest experience in the form below and we will review it before publishing.
+  form_title: Share your experience
+  lbl_name: Name (optional)
+  ph_name: Your name or nickname
+  lbl_job: Trade
+  job_opts:
+  - Electrician
+  - Contractor
+  - Technician
+  - Other
+  lbl_rating: Your rating
+  lbl_exp: Your experience with the app
+  ph_exp: Tell us how WorkPilot helped in your work...
+  send_btn: Send your experience
+  fineprint: By sending, you agree your review may be published on the site after moderation. No personal data is published beyond what you write yourself. (The form is a design; activation comes in the
+    development phase)
+  meta_title: WorkPilot user reviews
+  meta_desc: Real reviews and experiences from WorkPilot users, with the ability to share yours.
+blog:
+  badge: From the workshop floor
+  title: Blog
+  lead: Specialized articles on electrical work, pricing and project cost management. Publishing starts with the site's launch.
+  soon_pill: Soon
+  posts:
+  - tag: Pricing
+    title: How do you price a point in electrical work?
+    text: A practical explanation of the point unit (a switch or socket) and how it is priced and repeated in items.
+  - tag: Accounting
+    title: Margin vs markup on cost
+    text: 'With a simple numeric example: a cut of the sale price versus a percentage on cost, and why mixing them up loses money.'
+  - tag: Tips
+    title: Items that get forgotten and eat your profit
+    text: Transport, waste allowance and small expenses, and how to record them in every job.
+  - tag: Quotations
+    title: 3 common quotation mistakes
+    text: Forgetting payment terms, not stating the duration, and mixing materials with labor.
+  - tag: Project management
+    title: How to compare estimated with actual after a job
+    text: Why this comparison is the most important step to know your real profit.
+  - tag: Tech
+    title: Why must your app work offline on site?
+    text: Internet at job sites is not guaranteed, and how WorkPilot solves it.
+  meta_title: WorkPilot blog
+  meta_desc: Specialized articles on pricing electrical work, project cost management, and tips for technicians and contractors.
+contact:
+  badge: Fast replies
+  title: Contact us
+  lead: A question, a suggestion, or a complaint? Send it and we will reply.
+  lbl_name: Name
+  ph_name: Your name
+  lbl_contact: Phone or email
+  ph_contact: So we can reply to you
+  lbl_msg: Your message
+  ph_msg: Write your question, suggestion or complaint...
+  send_btn: Send the message
+  sending_text: Sending...
+  success_text: Done, your message arrived. We will reply as soon as possible.
+  error_text: Something went wrong sending. Try again or email us directly.
+  offline_text: Sending needs internet. Try again or email us directly.
+  form_fineprint: Messages reach WorkPilot's team directly at the official email. Your data is only used to reply to you and is never shared with anyone.
+  box1_title: Official email
+  box1_text: abdoserag100@gmail.com
+  box2_title: Our official accounts
+  box2_html: 'TikTok: tiktok.com/@work.pilot2<br>Instagram: instagram.com/workpilot.app<br>Facebook: the WorkPilot ورك بايلوت page<br>Telegram: the WorkPilot channel (soon)<br>YouTube: <a href="https://youtube.com/@pyramidthefourth5688"
+    target="_blank" rel="noopener">Kahraba Pyramid channel</a> — educational content in the field with its own identity, separate from the app'
+  box3_title: A suggestion or complaint?
+  box3_text: The same form receives suggestions and complaints, and every message is reviewed personally.
+  meta_title: Contact WorkPilot
+  meta_desc: 'Reach the WorkPilot team: message form, official email, and official account links.'
+privacy:
+  badge: Draft for review before publishing
+  title: Privacy policy
+  lead: In simple, clear language, with no legal claims we have not verified.
+  blocks:
+  - title: Data the app stores
+    text: Your projects, items and numbers are saved on your device first (a local database). If you create an account, a copy is synced to it so you can restore it from any device.
+  - title: Account data
+    text: When creating an account we ask for an email and a password. The email is verified and used to recover the account. Your phone number is optional and used only for contact.
+  - title: We do not sell your data
+    text: We do not sell or share your personal data with any third party for advertising purposes.
+  - title: Account deletion
+    text: You can delete your account and your data from inside the app at any time.
+  - title: Site data
+    text: The site collects no personal data except what you send yourself in the contact form or the reviews form, and it is used only to reply to you or to publish your review with your approval. Messages
+      are delivered through Web3Forms, which keeps them for 30 days then deletes them automatically.
+  - title: Contact
+    text: Any request about your data can be sent to abdoserag100@gmail.com.
+  meta_title: WorkPilot privacy policy
+  meta_desc: 'WorkPilot privacy policy: what data is stored, how it is used, and how to delete your account.'
+terms:
+  badge: Draft for review before publishing
+  title: Terms of use
+  lead: Simple, fair rules for using the app and the site.
+  blocks:
+  - title: The app's purpose
+    text: WorkPilot is a helper tool for pricing electrical work, preparing quotations and organizing projects. The final numbers and the responsibility for the quote given to the client belong to the user.
+  - title: Acceptable use
+    text: The app and site are for lawful purposes only. Tampering with the app or impersonating WorkPilot's team is forbidden.
+  - title: Official distribution
+    text: Download the app only from the official links on this site or our verified accounts. Redistributing the app under a different name is forbidden.
+  - title: Published content
+    text: User reviews are moderated before publishing, and we only publish real reviews with their owners' approval.
+  - title: Changes
+    text: These terms may be updated as the app evolves, and any important change will be announced on the site.
+  meta_title: WorkPilot terms of use
+  meta_desc: Terms of use for the WorkPilot app and website.

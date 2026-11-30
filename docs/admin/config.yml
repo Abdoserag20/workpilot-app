@@ -1,0 +1,641 @@
+backend:
+  name: github
+  repo: Abdoserag20/workpilot-app
+  branch: main
+site_url: https://abdoserag20.github.io/workpilot-app/
+media_folder: website/assets/screenshots
+publish_mode: simple
+collections:
+- name: site_ar
+  label: محتوى الموقع - عربي
+  files:
+  - name: ar
+    label: كل الصفحات بالعربي
+    file: website/content/ar.yml
+    fields: &id004
+    - name: home
+      label: الرئيسية
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة
+        widget: string
+      - name: title_html
+        label: 'العنوان الرئيسي (HTML مسموح: <em> و <br>)'
+        widget: string
+      - name: lead_html
+        label: 'الفقرة التمهيدية (HTML مسموح: <b>)'
+        widget: text
+      - name: cta_download
+        label: زر التحميل
+        widget: string
+      - name: cta_features
+        label: زر المميزات
+        widget: string
+      - name: mini1
+        label: سطر مصغر 1
+        widget: string
+      - name: mini2
+        label: سطر مصغر 2
+        widget: string
+      - name: mini3
+        label: سطر مصغر 3
+        widget: string
+      - name: stat1_label
+        label: 'إحصائية 1: العنوان'
+        widget: string
+      - name: stat1_note
+        label: 'إحصائية 1: الملاحظة'
+        widget: text
+      - name: stat2_value
+        label: 'إحصائية 2: القيمة'
+        widget: string
+      - name: stat2_label
+        label: 'إحصائية 2: العنوان'
+        widget: string
+      - name: stat2_note
+        label: 'إحصائية 2: الملاحظة'
+        widget: text
+      - name: stat3_value
+        label: 'إحصائية 3: القيمة'
+        widget: string
+      - name: stat3_label
+        label: 'إحصائية 3: العنوان'
+        widget: string
+      - name: stat3_note
+        label: 'إحصائية 3: الملاحظة'
+        widget: text
+      - name: problem_kicker
+        label: 'قسم المشكلة: المفتاح'
+        widget: string
+      - name: problem_title
+        label: 'قسم المشكلة: العنوان'
+        widget: string
+      - name: problem_sub
+        label: 'قسم المشكلة: السطر'
+        widget: text
+      - name: problem_cards
+        label: 'قسم المشكلة: البطاقات'
+        widget: list
+        fields: &id001
+        - name: icon
+          label: الأيقونة
+          widget: select
+          options:
+          - calc
+          - list
+          - pdf
+          - money
+          - chart
+          - sync
+          - bolt
+          - shield
+          - 'off'
+        - name: title
+          label: العنوان
+          widget: string
+        - name: text
+          label: النص
+          widget: text
+        summary: '{{title}}'
+      - name: solution_kicker
+        label: 'قسم الحل: المفتاح'
+        widget: string
+      - name: solution_title
+        label: 'قسم الحل: العنوان'
+        widget: string
+      - name: solution_sub
+        label: 'قسم الحل: السطر'
+        widget: text
+      - name: solution_cards
+        label: 'قسم الحل: البطاقات'
+        widget: list
+        fields: *id001
+        summary: '{{title}}'
+      - name: solution_link
+        label: نص رابط الحل
+        widget: string
+      - name: steps_kicker
+        label: 'قسم الخطوات: المفتاح'
+        widget: string
+      - name: steps_title
+        label: 'قسم الخطوات: العنوان'
+        widget: string
+      - name: steps_sub
+        label: 'قسم الخطوات: السطر'
+        widget: text
+      - name: steps
+        label: 'قسم الخطوات: الخطوات'
+        widget: list
+        fields: &id002
+        - name: title
+          label: العنوان
+          widget: string
+        - name: text
+          label: النص
+          widget: text
+        summary: '{{title}}'
+      - name: steps_link
+        label: نص رابط الخطوات
+        widget: string
+      - name: shots_kicker
+        label: 'قسم اللقطات: المفتاح'
+        widget: string
+      - name: shots_title
+        label: 'قسم اللقطات: العنوان'
+        widget: string
+      - name: shots_sub
+        label: 'قسم اللقطات: السطر'
+        widget: text
+      - name: shots
+        label: 'قسم اللقطات: الصور'
+        widget: list
+        fields:
+        - name: img
+          label: اسم ملف الصورة
+          widget: string
+        - name: alt
+          label: النص البديل alt
+          widget: string
+        - name: caption
+          label: الشرح تحت الصورة
+          widget: string
+        summary: '{{img}}'
+      - name: hero_alt
+        label: alt صورة البطل
+        widget: string
+      - name: shots_link
+        label: نص رابط اللقطات
+        widget: string
+      - name: reviews_kicker
+        label: 'قسم الآراء: المفتاح'
+        widget: string
+      - name: reviews_title
+        label: 'قسم الآراء: العنوان'
+        widget: string
+      - name: reviews_empty_b
+        label: 'الآراء: عنوان صندوق "لسه مفيش"'
+        widget: string
+      - name: reviews_empty_text
+        label: 'الآراء: نص الصندوق'
+        widget: text
+      - name: reviews_link
+        label: 'الآراء: نص الرابط'
+        widget: string
+      - name: blog_kicker
+        label: 'قسم المدونة: المفتاح'
+        widget: string
+      - name: blog_title
+        label: 'قسم المدونة: العنوان'
+        widget: string
+      - name: blog_sub
+        label: 'قسم المدونة: السطر'
+        widget: text
+      - name: soon_pill
+        label: شارة "قريبًا"
+        widget: string
+      - name: blog_posts
+        label: 'قسم المدونة: المقالات'
+        widget: list
+        fields: &id003
+        - name: tag
+          label: التصنيف
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: text
+          label: النص
+          widget: text
+        summary: '{{title}}'
+      - name: blog_link
+        label: نص رابط المدونة
+        widget: string
+      - name: band_title
+        label: عنوان الشريط الختامي
+        widget: string
+      - name: band_sub
+        label: نص الشريط
+        widget: text
+      - name: band_btn
+        label: نص الزر
+        widget: string
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+      - name: schema_desc
+        label: وصف schema.org
+        widget: text
+    - name: features
+      label: المميزات
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: cards
+        label: بطاقات المميزات
+        widget: list
+        fields: *id001
+        summary: '{{title}}'
+      - name: band_title
+        label: عنوان الشريط الختامي
+        widget: string
+      - name: band_sub
+        label: نص الشريط
+        widget: text
+      - name: band_btn
+        label: نص الزر
+        widget: string
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: how
+      label: كيف يعمل
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: steps
+        label: الخطوات
+        widget: list
+        fields: *id002
+        summary: '{{title}}'
+      - name: band_title
+        label: عنوان الشريط الختامي
+        widget: string
+      - name: band_sub
+        label: نص الشريط
+        widget: text
+      - name: band_btn
+        label: نص الزر
+        widget: string
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: gallery
+      label: المعرض
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: items
+        label: الصور
+        widget: list
+        fields:
+        - name: img
+          label: اسم ملف الصورة
+          widget: string
+        - name: caption
+          label: الشرح
+          widget: string
+        summary: '{{img}}'
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: about
+      label: من نحن
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: blocks
+        label: الفقرات
+        widget: list
+        fields:
+        - name: title
+          label: عنوان الفقرة
+          widget: string
+        - name: text
+          label: النص (اتركه فاضي لو قائمة نقط)
+          widget: text
+          required: false
+        - name: list
+          label: أو قائمة نقط (بدل النص)
+          widget: list
+          fields:
+          - name: item
+            label: نقطة
+            widget: string
+          summary: '{{item}}'
+        summary: '{{title}}'
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: faq
+      label: الأسئلة الشائعة
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: items
+        label: الأسئلة
+        widget: list
+        fields:
+        - name: q
+          label: السؤال
+          widget: string
+        - name: a
+          label: الإجابة
+          widget: text
+        summary: '{{q}}'
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: reviews
+      label: آراء المستخدمين
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: empty_b
+        label: عنوان صندوق "لسه مفيش"
+        widget: string
+      - name: empty_text
+        label: نص الصندوق
+        widget: text
+      - name: form_title
+        label: عنوان النموذج
+        widget: string
+      - name: lbl_name
+        label: حقل الاسم
+        widget: string
+      - name: ph_name
+        label: placeholder الاسم
+        widget: string
+      - name: lbl_job
+        label: حقل المهنة
+        widget: string
+      - name: job_opts
+        label: اختيارات المهنة
+        widget: list
+        fields:
+        - name: opt
+          label: اختيار
+          widget: string
+        summary: '{{opt}}'
+      - name: lbl_rating
+        label: حقل التقييم
+        widget: string
+      - name: lbl_exp
+        label: حقل التجربة
+        widget: string
+      - name: ph_exp
+        label: placeholder التجربة
+        widget: string
+      - name: send_btn
+        label: زر الإرسال
+        widget: string
+      - name: fineprint
+        label: السطر القانوني الصغير
+        widget: text
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: blog
+      label: المدونة
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: soon_pill
+        label: شارة "قريبًا"
+        widget: string
+      - name: posts
+        label: المقالات
+        widget: list
+        fields: *id003
+        summary: '{{title}}'
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: contact
+      label: تواصل معنا
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: lbl_name
+        label: حقل الاسم
+        widget: string
+      - name: ph_name
+        label: placeholder الاسم
+        widget: string
+      - name: lbl_contact
+        label: حقل وسيلة التواصل
+        widget: string
+      - name: ph_contact
+        label: placeholder وسيلة التواصل
+        widget: string
+      - name: lbl_msg
+        label: حقل الرسالة
+        widget: string
+      - name: ph_msg
+        label: placeholder الرسالة
+        widget: string
+      - name: send_btn
+        label: زر الإرسال
+        widget: string
+      - name: sending_text
+        label: نص "جاري الإرسال"
+        widget: string
+      - name: success_text
+        label: رسالة النجاح
+        widget: string
+      - name: error_text
+        label: رسالة الخطأ
+        widget: string
+      - name: offline_text
+        label: رسالة انقطاع النت
+        widget: string
+      - name: form_fineprint
+        label: السطر القانوني للنموذج
+        widget: text
+      - name: box1_title
+        label: 'صندوق 1: العنوان'
+        widget: string
+      - name: box1_text
+        label: 'صندوق 1: النص'
+        widget: text
+      - name: box2_title
+        label: 'صندوق 2: العنوان'
+        widget: string
+      - name: box2_html
+        label: 'صندوق 2: المحتوى (HTML مسموح <br> و <a>)'
+        widget: text
+      - name: box3_title
+        label: 'صندوق 3: العنوان'
+        widget: string
+      - name: box3_text
+        label: 'صندوق 3: النص'
+        widget: text
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: privacy
+      label: سياسة الخصوصية
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: blocks
+        label: الفقرات
+        widget: list
+        fields:
+        - name: title
+          label: عنوان الفقرة
+          widget: string
+        - name: text
+          label: النص (اتركه فاضي لو قائمة نقط)
+          widget: text
+          required: false
+        - name: list
+          label: أو قائمة نقط (بدل النص)
+          widget: list
+          fields:
+          - name: item
+            label: نقطة
+            widget: string
+          summary: '{{item}}'
+        summary: '{{title}}'
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+    - name: terms
+      label: شروط الاستخدام
+      widget: object
+      fields:
+      - name: badge
+        label: الشارة فوق العنوان
+        widget: string
+      - name: title
+        label: عنوان الصفحة
+        widget: string
+      - name: lead
+        label: السطر التمهيدي
+        widget: text
+      - name: blocks
+        label: الفقرات
+        widget: list
+        fields:
+        - name: title
+          label: عنوان الفقرة
+          widget: string
+        - name: text
+          label: النص (اتركه فاضي لو قائمة نقط)
+          widget: text
+          required: false
+        - name: list
+          label: أو قائمة نقط (بدل النص)
+          widget: list
+          fields:
+          - name: item
+            label: نقطة
+            widget: string
+          summary: '{{item}}'
+        summary: '{{title}}'
+      - name: meta_title
+        label: عنوان الميتا SEO
+        widget: string
+      - name: meta_desc
+        label: وصف الميتا SEO
+        widget: text
+- name: site_en
+  label: محتوى الموقع - English
+  files:
+  - name: en
+    label: All pages in English
+    file: website/content/en.yml
+    fields: *id004

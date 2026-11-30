@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# English version of the WorkPilot site. Mirrors build.py (Arabic) page for page.
-import os
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'en')
+# English site builder. Content lives in content/en.yml - edit via /admin/ (Sveltia CMS) or by hand.
+import os, yaml
+ROOT = os.path.dirname(os.path.abspath(__file__))
+D = os.path.join(ROOT, 'en')
 os.makedirs(D, exist_ok=True)
+C = yaml.safe_load(open(os.path.join(ROOT, 'content', 'en.yml'), encoding='utf-8'))
 
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">'
 
@@ -71,8 +73,6 @@ def phone_img(src, alt, lazy=True):
     ld = ' loading="lazy"' if lazy else ''
     return f'<div class="phone shot-img"><img src="../assets/screenshots/{src}" alt="{alt}"{ld}></div>'
 
-PHONE = phone_img('home.jpg', 'WorkPilot home dashboard from version 1.0.2', lazy=False)
-
 I = {
  'calc':'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3M8 19h8"/></svg>',
  'list':'<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
@@ -86,109 +86,110 @@ I = {
 }
 
 def cards(items, cols='g3'):
-    out = ''.join(f'<div class="card"><div class="icon">{I[i]}</div><h3>{t}</h3><p>{p}</p></div>' for i,t,p in items)
+    out = ''.join(f'<div class="card"><div class="icon">{I[i["icon"]]}</div><h3>{i["title"]}</h3><p>{i["text"]}</p></div>' for i in items)
     return f'<div class="grid {cols}">{out}</div>'
 
+def steps(items):
+    return '\n'.join(f'<div class="step"><div><h3>{s["title"]}</h3><p>{s["text"]}</p></div></div>' for s in items)
+
+def posts(items, pill):
+    return '\n'.join(f'<div class="card post"><div class="tagrow"><span>{p["tag"]}</span><span class="soonpill">{pill}</span></div><h3>{p["title"]}</h3><p>{p["text"]}</p></div>' for p in items)
+
+def legal_blocks(items):
+    out = []
+    for b in items:
+        if 'list' in b:
+            lis = '\n'.join(f'<li>{x}</li>' for x in b['list'])
+            out.append(f'<div class="legal"><h3>{b["title"]}</h3><ul>\n{lis}\n</ul></div>')
+        else:
+            out.append(f'<div class="legal"><h3>{b["title"]}</h3><p>{b["text"]}</p></div>')
+    return '\n'.join(out)
+
 # ============ HOME ============
+h = C['home']
+PHONE = phone_img('home.jpg', h['hero_alt'], lazy=False)
+shots_home = '\n'.join(f'<figure class="shot">{phone_img(s["img"], s["alt"])}<figcaption>{s["caption"]}</figcaption></figure>' for s in h['shots'])
 home_body = f'''
 <div class="hero"><div class="wrap">
 <div>
-<span class="badge">An Arabic app for electricians and contractors</span>
-<h1>Price your work <em>right</em>,<br>from the first time</h1>
-<p class="lead">WorkPilot records your job items (materials, labor, transport, waste allowance), calculates the real cost and your margin, and produces a tidy <b>PDF quotation</b> you can hand to the client with confidence. Works <b>fully offline</b>, with your data synced to your account.</p>
+<span class="badge">{h['badge']}</span>
+<h1>{h['title_html']}</h1>
+<p class="lead">{h['lead_html']}</p>
 <div class="cta-row" id="download">
-<a class="btn" id="wp-dl-btn" href="https://github.com/Abdoserag20/workpilot-app/releases/latest" target="_blank" rel="noopener">Download WorkPilot free</a>
-<a class="btn ghost" href="features.html">Explore the features</a>
+<a class="btn" id="wp-dl-btn" href="https://github.com/Abdoserag20/workpilot-app/releases/latest" target="_blank" rel="noopener">{h['cta_download']}</a>
+<a class="btn ghost" href="features.html">{h['cta_features']}</a>
 </div>
-<div class="mini"><span><i class="dot"></i>Android</span><span><i class="dot"></i>Works without internet</span><span><i class="dot"></i>Free for now</span></div>
+<div class="mini"><span><i class="dot"></i>{h['mini1']}</span><span><i class="dot"></i>{h['mini2']}</span><span><i class="dot"></i>{h['mini3']}</span></div>
 </div>
 {PHONE}
 </div></div>
 
 <div class="strip"><div class="wrap">
-<div class="stat"><b id="wp-dl-count">…</b><span>App downloads</span><span class="note">A real counter from the official download record (GitHub Releases); it counts downloads, not users</span></div>
-<div class="stat"><b>1.0.2</b><span>Current version</span><span class="note">Android, direct APK install</span></div>
-<div class="stat"><b>100%</b><span>Works offline</span><span class="note">Sync is optional when you have internet</span></div>
+<div class="stat"><b id="wp-dl-count">…</b><span>{h['stat1_label']}</span><span class="note">{h['stat1_note']}</span></div>
+<div class="stat"><b>{h['stat2_value']}</b><span>{h['stat2_label']}</span><span class="note">{h['stat2_note']}</span></div>
+<div class="stat"><b>{h['stat3_value']}</b><span>{h['stat3_label']}</span><span class="note">{h['stat3_note']}</span></div>
 </div></div>
 
 <section><div class="wrap">
-<p class="kicker">The problem</p>
-<h2>Paper gets lost, and the numbers get messy</h2>
-<p class="sub">Every electrician who prices on paper or in his head knows the moment he discovers a forgotten item ate the whole job's profit.</p>
-{cards([
- ('list','Items get forgotten','Transport, waste allowance and small expenses get lost in the noise, and they are what eats the profit.'),
- ('money','The margin is guessed','A cut of the sale price or a markup on cost? Mixing them up loses money or scares the client away.'),
- ('pdf','The quote does not look the part','A handwritten quote weakens your position with the client, even when your work is excellent.'),
-])}
+<p class="kicker">{h['problem_kicker']}</p>
+<h2>{h['problem_title']}</h2>
+<p class="sub">{h['problem_sub']}</p>
+{cards(h['problem_cards'])}
 </div></section>
 
 <section style="background:var(--navy3)"><div class="wrap">
-<p class="kicker">The solution</p>
-<h2>WorkPilot sets the math straight from the first item</h2>
-<p class="sub">Everything in the current 1.0.2 build, with no promises of features that do not exist yet.</p>
-{cards([
- ('calc','Point-based pricing','Count switches and sockets the familiar point system way, with items repeated easily.'),
- ('list','Every item in one place','Materials, labor, transport and waste allowance. Record them once and no item is forgotten.'),
- ('money','Your margin, set right','Set your cut of the sale price or a markup on cost, and the app shows you the difference.'),
- ('pdf','PDF quotation','Produce a tidy PDF that matches your on-screen numbers, ready to send to the client.'),
- ('chart','Estimated vs actual','Compare the estimated cost with the actual one and see the difference from recorded costs honestly.'),
- ('sync','Account and sync','Your work is saved on your phone and synced to your account, with a calendar and reminders for your projects.'),
-])}
-<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="features.html">All features in detail</a></div>
+<p class="kicker">{h['solution_kicker']}</p>
+<h2>{h['solution_title']}</h2>
+<p class="sub">{h['solution_sub']}</p>
+{cards(h['solution_cards'])}
+<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="features.html">{h['solution_link']}</a></div>
 </div></section>
 
 <section><div class="wrap">
-<p class="kicker">How it works</p>
-<h2>From the first item to the quotation in 4 steps</h2>
-<p class="sub">A practical example of an apartment job, exactly as it happens in the app.</p>
+<p class="kicker">{h['steps_kicker']}</p>
+<h2>{h['steps_title']}</h2>
+<p class="sub">{h['steps_sub']}</p>
 <div class="steps">
-<div class="step"><div><h3>Create the project</h3><p>Name the job and record its basic details, and it is added to the calendar and reminders.</p></div></div>
-<div class="step"><div><h3>Add the items</h3><p>Materials, labor, transport and waste allowance, with points counted and a price per point.</p></div></div>
-<div class="step"><div><h3>Set your margin</h3><p>Choose a cut of the sale price or a markup on cost, and apply a discount if you like.</p></div></div>
-<div class="step"><div><h3>Produce the PDF quotation</h3><p>A tidy file that matches your numbers, sent to the client and kept in your reports.</p></div></div>
+{steps(h['steps'])}
 </div>
-<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="how.html">See the full walkthrough</a></div>
+<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="how.html">{h['steps_link']}</a></div>
 </div></section>
 
 <section style="background:var(--navy3)"><div class="wrap">
-<p class="kicker">From inside the app</p>
-<h2>Real screens, not stock images</h2>
-<p class="sub">A gallery of the actual 1.0.2 interfaces. Every shot is taken from the app itself.</p>
+<p class="kicker">{h['shots_kicker']}</p>
+<h2>{h['shots_title']}</h2>
+<p class="sub">{h['shots_sub']}</p>
 <div class="shots">
-<figure class="shot">{phone_img('projects-list.jpg', 'Projects screen in WorkPilot')}<figcaption>Projects screen</figcaption></figure>
-<figure class="shot">{phone_img('pricing.jpg', 'Pricing method in WorkPilot')}<figcaption>Job items and pricing</figcaption></figure>
-<figure class="shot">{phone_img('pdf-quote.jpg', 'Final PDF quotation in WorkPilot')}<figcaption>The final quotation</figcaption></figure>
+{shots_home}
 </div>
-<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="gallery.html">Full gallery</a></div>
+<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="gallery.html">{h['shots_link']}</a></div>
 </div></section>
 
 <section><div class="wrap">
-<p class="kicker">User reviews</p>
-<h2>Real experiences, coming soon</h2>
-<div class="empty"><b>No published reviews yet</b>The first testing cohort is still being prepared. Any review published here will come from a real user, after WorkPilot's team checks it. No fake reviews, that is a rule.<br><br><a class="btn ghost" href="reviews.html">Share your experience</a></div>
+<p class="kicker">{h['reviews_kicker']}</p>
+<h2>{h['reviews_title']}</h2>
+<div class="empty"><b>{h['reviews_empty_b']}</b>{h['reviews_empty_text']}<br><br><a class="btn ghost" href="reviews.html">{h['reviews_link']}</a></div>
 </div></section>
 
 <section style="background:var(--navy3)"><div class="wrap">
-<p class="kicker">Blog</p>
-<h2>Pricing tips from the workshop floor</h2>
-<p class="sub">Specialized articles on pricing electrical work and managing project costs.</p>
+<p class="kicker">{h['blog_kicker']}</p>
+<h2>{h['blog_title']}</h2>
+<p class="sub">{h['blog_sub']}</p>
 <div class="grid g3">
-<div class="card post"><div class="tagrow"><span>Pricing</span><span class="soonpill">Soon</span></div><h3>How do you price a point in electrical work?</h3><p>A practical explanation of the point unit and how it is counted in the items.</p></div>
-<div class="card post"><div class="tagrow"><span>Accounting</span><span class="soonpill">Soon</span></div><h3>Margin vs markup on cost</h3><p>With a simple numeric example, and why mixing them up loses money.</p></div>
-<div class="card post"><div class="tagrow"><span>Tips</span><span class="soonpill">Soon</span></div><h3>Items that get forgotten and eat your profit</h3><p>Transport, waste allowance and small expenses, and how to record them.</p></div>
+{posts(h['blog_posts'], h['soon_pill'])}
 </div>
-<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="blog.html">All articles</a></div>
+<div style="text-align:center;margin-top:26px"><a class="btn ghost" href="blog.html">{h['blog_link']}</a></div>
 </div></section>
 
 <section><div class="wrap">
 <div class="band">
-<h2>Ready to price your work right?</h2>
-<p class="sub" style="margin-bottom:24px">Download WorkPilot free on your Android phone and work offline from day one.</p>
-<a class="btn" href="#download">Download WorkPilot free</a>
+<h2>{h['band_title']}</h2>
+<p class="sub" style="margin-bottom:24px">{h['band_sub']}</p>
+<a class="btn" href="#download">{h['band_btn']}</a>
 </div>
 </div></section>
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WorkPilot","operatingSystem":"Android","applicationCategory":"BusinessApplication","inLanguage":"ar","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}},"description":"Arabic app for pricing electrical work and producing professional PDF quotations. Works fully offline."}}
+{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WorkPilot","operatingSystem":"Android","applicationCategory":"BusinessApplication","inLanguage":"ar","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}},"description":"{h['schema_desc']}"}}
 </script>
 <script>
 (async function () {{
@@ -209,208 +210,151 @@ home_body = f'''
 }})();
 </script>
 '''
-page('index.html','index.html','WorkPilot - Price your electrical work right','An Arabic app for electricians and contractors: record items, calculate the real cost, and produce a tidy PDF quotation. Works fully offline.',home_body,'index.html')
+page('index.html','index.html',h['meta_title'],h['meta_desc'],home_body,'index.html')
 
 # ============ FEATURES ============
+c = C['features']
 features_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">All of this exists in the current build</span>
-<h1>WorkPilot features</h1>
-<p class="lead">The actual functions of version 1.0.2, with no feature that does not exist or is untested.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
-{cards([
- ('calc','Electrical work cost estimating','Build a full estimate for the job before you start, item by item, without paper or memorizing.'),
- ('bolt','Point-based pricing','Switches and sockets are counted with the point system known among electricians, and repeated automatically in items.'),
- ('list','Materials cost','Record every material with its price and quantity, and the app totals the items cost.'),
- ('money','Labor cost','Add your labor charge to each item or to the whole job, so it is in the math from the start.'),
- ('list','Transport and expenses','A separate item for transport and side expenses so they never fall out of the calculation.'),
- ('chart','Waste allowance','The waste percentage is calculated and shown in the cost instead of quietly eating your profit.'),
- ('money','Profit margin','A cut of the sale price (margin) or a percentage on cost (markup), with the difference explained in settings.'),
- ('pdf','Discounts','Apply a discount to the final quote without scrambling the numbers.'),
- ('pdf','Professional PDF quotations','A tidy PDF file matching your on-screen numbers, ready to send or print for the client.'),
- ('chart','Estimated vs actual','Compare estimated and actual cost, and see the difference from recorded costs clearly.'),
- ('list','Project organization','Every job has a project with its data and reports, plus a calendar and reminders.'),
- ('sync','Account, sync and deletion','Sign in with email and password, cloud sync, and the ability to delete your account.'),
-])}
+{cards(c['cards'])}
 <div class="band" style="margin-top:40px">
-<h2>Want to see them yourself?</h2>
-<p class="sub" style="margin-bottom:24px">Download the app and try every feature on a real job.</p>
-<a class="btn" href="index.html#download">Download WorkPilot free</a>
+<h2>{c['band_title']}</h2>
+<p class="sub" style="margin-bottom:24px">{c['band_sub']}</p>
+<a class="btn" href="index.html#download">{c['band_btn']}</a>
 </div>
 </div></section>
 '''
-page('features.html','features.html','WorkPilot features','All actual WorkPilot features in the current version: point pricing, materials, labor, waste allowance, profit margin, discounts, PDF quotes, reports.',features_body,'features.html')
+page('features.html','features.html',c['meta_title'],c['meta_desc'],features_body,'features.html')
 
 # ============ HOW ============
+c = C['how']
 how_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">A visual step-by-step walkthrough</span>
-<h1>How does WorkPilot work?</h1>
-<p class="lead">From entering the first item until the final quotation reaches the client. Final shots are taken from the actual 1.0.2 build.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
 <div class="steps">
-<div class="step"><div><h3>Sign in or create an account</h3><p>With your email and password. The app works offline; the account lets you sync your work.</p></div></div>
-<div class="step"><div><h3>Create your project</h3><p>Name the job (example: wiring a 3-bedroom apartment) and record its details. It is added to the calendar and reminders.</p></div></div>
-<div class="step"><div><h3>Add items and calculate</h3><p>Materials, labor, transport, waste allowance, and points with their count and price. The app keeps the running total.</p></div></div>
-<div class="step"><div><h3>Set your margin or discount</h3><p>Choose a cut of the sale price or a markup on cost from settings, and apply a discount if agreed.</p></div></div>
-<div class="step"><div><h3>Produce the PDF quotation</h3><p>A tidy file matching your screen, sent to the client or printed. After the job, compare estimated with actual.</p></div></div>
+{steps(c['steps'])}
 </div>
 <div class="band" style="margin-top:40px">
-<h2>That simple? That simple.</h2>
-<p class="sub" style="margin-bottom:24px">Try it on your next job.</p>
-<a class="btn" href="index.html#download">Download WorkPilot free</a>
+<h2>{c['band_title']}</h2>
+<p class="sub" style="margin-bottom:24px">{c['band_sub']}</p>
+<a class="btn" href="index.html#download">{c['band_btn']}</a>
 </div>
 </div></section>
 '''
-page('how.html','how.html','How WorkPilot works','A step-by-step walkthrough of WorkPilot from creating a project to producing a PDF quotation.',how_body,'how.html')
+page('how.html','how.html',c['meta_title'],c['meta_desc'],how_body,'how.html')
 
 # ============ GALLERY ============
-GALLERY = [
- ('home.jpg','Home dashboard'),
- ('sections.jpg','All sections in one place'),
- ('new-project.jpg','Creating a new project'),
- ('projects-list.jpg','Projects list'),
- ('projects-table.jpg','Projects table'),
- ('project-tracking.jpg','Project tracking vs costs'),
- ('pricing.jpg','Pricing method: margin or markup'),
- ('materials.jpg','Materials library'),
- ('quote-view.jpg','Quotation inside the app'),
- ('quote-items.jpg','Quotation items'),
- ('pdf-quote.jpg','Final PDF quotation'),
- ('calc.jpg','Electrical calculation tools'),
- ('finance.jpg','Finance and expenses'),
- ('workers.jpg','Workers management'),
- ('suppliers.jpg','Suppliers'),
- ('purchases.jpg','Purchases'),
- ('work-orders.jpg','Work orders'),
- ('calendar.jpg','Calendar'),
- ('tasks.jpg','Tasks and reminders'),
- ('settings.jpg','Settings'),
-]
-shots = ''.join(f'<figure class="shot">{phone_img(img, cap)}<figcaption>{cap}</figcaption></figure>' for img, cap in GALLERY)
+c = C['gallery']
+shots = ''.join(f'<figure class="shot">{phone_img(g["img"], g["caption"])}<figcaption>{g["caption"]}</figcaption></figure>' for g in c['items'])
 gallery_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">Real interfaces from version 1.0.2</span>
-<h1>App gallery</h1>
-<p class="lead">Every shot here is from the actual app. No image may suggest an interface or function that does not exist.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
 <div class="shots">{shots}</div>
 </div></section>
 '''
-page('gallery.html','gallery.html','WorkPilot app gallery','Real screenshots from the current WorkPilot interfaces.',gallery_body,'gallery.html')
+page('gallery.html','gallery.html',c['meta_title'],c['meta_desc'],gallery_body,'gallery.html')
 
 # ============ ABOUT ============
+c = C['about']
 about_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">Our story</span>
-<h1>About us</h1>
-<p class="lead">WorkPilot was built from inside the workshop, for the electrician and the small contractor.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
-<div class="legal"><h3>Who we are</h3><p>WorkPilot is an Arabic Android app developed by an Egyptian electrician who knows the problem from the inside: guesswork pricing, forgotten items, and quotations that do not look the part. The app is made for electricians, small contractors and technicians in Egypt and the Gulf.</p></div>
-<div class="legal"><h3>Our mission</h3><p>To make pricing electrical work a clear calculation instead of a guess: every item recorded, the real cost in front of you, your margin computed right, and a quotation that reflects your professional work.</p></div>
-<div class="legal"><h3>Our vision</h3><p>To become the essential tool in the pocket of every electrician and small contractor in the Arab world, then expand the same idea to other trades once it is proven with electricians.</p></div>
-<div class="legal"><h3>Our rules with the user</h3><ul>
-<li>We never announce a feature before it exists and is actually tested.</li>
-<li>No fake reviews and no made-up user numbers.</li>
-<li>The app works fully offline; syncing is your choice.</li>
-<li>Your data is yours, and you can delete your account from inside the app.</li>
-</ul></div>
+{legal_blocks(c['blocks'])}
 </div></section>
 '''
-page('about.html','about.html','About WorkPilot','Meet WorkPilot: an Arabic app for pricing electrical work, its mission, vision and rules with the user.',about_body,'about.html')
+page('about.html','about.html',c['meta_title'],c['meta_desc'],about_body,'about.html')
 
 # ============ FAQ ============
-faqs = [
- ('What is WorkPilot?','An Arabic Android app for pricing electrical work: it records job items (materials, labor, transport, waste allowance), calculates the real cost and margin, and produces a tidy PDF quotation.'),
- ('Who can use it?','Any electrician, small contractor or technician who wants to price work correctly and organize projects. The app is fully in Arabic and simple to use.'),
- ('How does it help an electrician?','It prevents forgotten items, counts waste allowance and transport inside the cost, and sets the margin right, so the quote you give the client is built on real math, not a guess.'),
- ('Does it suit contractors?','Yes. You can organize multiple projects, compare estimated with actual cost, and export PDF or Excel reports for each job.'),
- ('How is a quotation made?','You create a project, add items and points, set your margin (a cut of the sale price or a markup on cost), and with one tap a PDF quote matching your on-screen numbers comes out.'),
- ('Can it be used without internet?','Yes, the app works fully offline. Your data is saved on your device, and when you are back online you can sync it to your account.'),
- ('Is user data kept safe?','Your data is saved on your device first, and synced to your account if you enable sync. You can delete your account and data from inside the app. Details are on the privacy policy page.'),
- ('Is the app free or paid?','Free for now during launch. If that ever changes, it will be announced clearly in advance.'),
- ('How do I reach support?','Through the contact page on this site, at abdoserag100@gmail.com, or on our social media accounts.'),
-]
+c = C['faq']
 faq_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">Answers from the current build</span>
-<h1>Frequently asked questions</h1>
-<p class="lead">Every answer here is verified against the actual 1.0.2 build, with no guessing about privacy or pricing.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
-{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)}
+{''.join(f'<details><summary>{i["q"]}</summary><p>{i["a"]}</p></details>' for i in c['items'])}
 </div></section>
 '''
-page('faq.html','faq.html','WorkPilot FAQ','Answers to common questions about WorkPilot: offline use, data storage, pricing, and making quotations.',faq_body,'faq.html')
+page('faq.html','faq.html',c['meta_title'],c['meta_desc'],faq_body,'faq.html')
 
 # ============ REVIEWS ============
+c = C['reviews']
+job_opts = ''.join(f'<option>{o}</option>' for o in c['job_opts'])
 reviews_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">Real reviews only</span>
-<h1>User reviews and experiences</h1>
-<p class="lead">A fixed rule: no review is published here unless it comes from a real user, after WorkPilot's team approves it.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
-<div class="empty"><b>No published reviews yet</b>The first testing cohort is still being prepared. If you have tried WorkPilot, share your honest experience in the form below and we will review it before publishing.</div>
+<div class="empty"><b>{c['empty_b']}</b>{c['empty_text']}</div>
 <form class="review">
-<h3 style="color:#fff;font-size:19px;font-weight:800">Share your experience</h3>
+<h3 style="color:#fff;font-size:19px;font-weight:800">{c['form_title']}</h3>
 <div class="grid g2">
-<div><label>Name (optional)</label><input type="text" placeholder="Your name or nickname"></div>
-<div><label>Trade</label><select><option>Electrician</option><option>Contractor</option><option>Technician</option><option>Other</option></select></div>
+<div><label>{c['lbl_name']}</label><input type="text" placeholder="{c['ph_name']}"></div>
+<div><label>{c['lbl_job']}</label><select>{job_opts}</select></div>
 </div>
-<div><label>Your rating</label><div class="stars">★ ★ ★ ★ ★</div></div>
-<div><label>Your experience with the app</label><textarea placeholder="Tell us how WorkPilot helped in your work..."></textarea></div>
-<button class="btn" type="button">Send your experience</button>
-<p class="fineprint">By sending, you agree your review may be published on the site after moderation. No personal data is published beyond what you write yourself. (The form is a design; activation comes in the development phase)</p>
+<div><label>{c['lbl_rating']}</label><div class="stars">★ ★ ★ ★ ★</div></div>
+<div><label>{c['lbl_exp']}</label><textarea placeholder="{c['ph_exp']}"></textarea></div>
+<button class="btn" type="button">{c['send_btn']}</button>
+<p class="fineprint">{c['fineprint']}</p>
 </form>
 </div></section>
 '''
-page('reviews.html','reviews.html','WorkPilot user reviews','Real reviews and experiences from WorkPilot users, with the ability to share yours.',reviews_body,'reviews.html')
+page('reviews.html','reviews.html',c['meta_title'],c['meta_desc'],reviews_body,'reviews.html')
 
 # ============ BLOG ============
-posts = [
- ('Pricing','How do you price a point in electrical work?','A practical explanation of the point unit (a switch or socket) and how it is priced and repeated in items.'),
- ('Accounting','Margin vs markup on cost','With a simple numeric example: a cut of the sale price versus a percentage on cost, and why mixing them up loses money.'),
- ('Tips','Items that get forgotten and eat your profit','Transport, waste allowance and small expenses, and how to record them in every job.'),
- ('Quotations','3 common quotation mistakes','Forgetting payment terms, not stating the duration, and mixing materials with labor.'),
- ('Project management','How to compare estimated with actual after a job','Why this comparison is the most important step to know your real profit.'),
- ('Tech','Why must your app work offline on site?','Internet at job sites is not guaranteed, and how WorkPilot solves it.'),
-]
+c = C['blog']
 blog_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">From the workshop floor</span>
-<h1>Blog</h1>
-<p class="lead">Specialized articles on electrical work, pricing and project cost management. Publishing starts with the site's launch.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
 <div class="grid g3">
-{''.join(f'<div class="card post"><div class="tagrow"><span>{t}</span><span class="soonpill">Soon</span></div><h3>{h}</h3><p>{p}</p></div>' for t,h,p in posts)}
+{''.join(f'<div class="card post"><div class="tagrow"><span>{p["tag"]}</span><span class="soonpill">{c["soon_pill"]}</span></div><h3>{p["title"]}</h3><p>{p["text"]}</p></div>' for p in c['posts'])}
 </div>
 </div></section>
 '''
-page('blog.html','blog.html','WorkPilot blog','Specialized articles on pricing electrical work, project cost management, and tips for technicians and contractors.',blog_body,'blog.html')
+page('blog.html','blog.html',c['meta_title'],c['meta_desc'],blog_body,'blog.html')
 
 # ============ CONTACT ============
+c = C['contact']
 contact_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">Fast replies</span>
-<h1>Contact us</h1>
-<p class="lead">A question, a suggestion, or a complaint? Send it and we will reply.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
 <div class="grid g2" style="align-items:start">
 <form class="contact" style="margin-top:0" id="wp-contact">
-<div><label>Name</label><input type="text" name="name" required placeholder="Your name"></div>
-<div><label>Phone or email</label><input type="text" name="contact" required placeholder="So we can reply to you"></div>
-<div><label>Your message</label><textarea name="message" required placeholder="Write your question, suggestion or complaint..."></textarea></div>
+<div><label>{c['lbl_name']}</label><input type="text" name="name" required placeholder="{c['ph_name']}"></div>
+<div><label>{c['lbl_contact']}</label><input type="text" name="contact" required placeholder="{c['ph_contact']}"></div>
+<div><label>{c['lbl_msg']}</label><textarea name="message" required placeholder="{c['ph_msg']}"></textarea></div>
 <div class="h-captcha" data-captcha="true"></div>
-<button class="btn" type="submit" id="wp-contact-btn">Send the message</button>
+<button class="btn" type="submit" id="wp-contact-btn">{c['send_btn']}</button>
 <p id="wp-contact-status" class="fineprint" role="status"></p>
-<p class="fineprint">Messages reach WorkPilot's team directly at the official email. Your data is only used to reply to you and is never shared with anyone.</p>
+<p class="fineprint">{c['form_fineprint']}</p>
 </form>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 <script>
@@ -418,7 +362,7 @@ document.getElementById('wp-contact').addEventListener('submit', async function 
   e.preventDefault();
   var st = document.getElementById('wp-contact-status');
   var btn = document.getElementById('wp-contact-btn');
-  btn.disabled = true; st.textContent = 'Sending...';
+  btn.disabled = true; st.textContent = '{c['sending_text']}';
   var data = {{
     access_key: '5b66b977-0e0f-4ee6-9cd1-35c536ab756a',
     subject: 'New contact form message - WorkPilot site (EN)',
@@ -438,61 +382,54 @@ document.getElementById('wp-contact').addEventListener('submit', async function 
     }});
     var j = await r.json();
     if (j.success) {{
-      st.textContent = 'Done, your message arrived. We will reply as soon as possible.';
+      st.textContent = '{c['success_text']}';
       this.reset();
     }} else {{
-      st.textContent = 'Something went wrong sending. Try again or email us directly.';
+      st.textContent = '{c['error_text']}';
     }}
   }} catch (err) {{
-    st.textContent = 'Sending needs internet. Try again or email us directly.';
+    st.textContent = '{c['offline_text']}';
   }}
   btn.disabled = false;
 }});
 </script>
 <div>
-<div class="legal"><h3>Official email</h3><p>abdoserag100@gmail.com</p></div>
-<div class="legal"><h3>Our official accounts</h3>
-<p>TikTok: tiktok.com/@work.pilot2<br>Instagram: instagram.com/workpilot.app<br>Facebook: the WorkPilot ورك بايلوت page<br>Telegram: the WorkPilot channel (soon)<br>YouTube: <a href="https://youtube.com/@pyramidthefourth5688" target="_blank" rel="noopener">Kahraba Pyramid channel</a> — educational content in the field with its own identity, separate from the app</p></div>
-<div class="legal"><h3>A suggestion or complaint?</h3><p>The same form receives suggestions and complaints, and every message is reviewed personally.</p></div>
+<div class="legal"><h3>{c['box1_title']}</h3><p>{c['box1_text']}</p></div>
+<div class="legal"><h3>{c['box2_title']}</h3>
+<p>{c['box2_html']}</p></div>
+<div class="legal"><h3>{c['box3_title']}</h3><p>{c['box3_text']}</p></div>
 </div>
 </div>
 </div></section>
 '''
-page('contact.html','contact.html','Contact WorkPilot','Reach the WorkPilot team: message form, official email, and official account links.',contact_body,'contact.html')
+page('contact.html','contact.html',c['meta_title'],c['meta_desc'],contact_body,'contact.html')
 
 # ============ PRIVACY ============
+c = C['privacy']
 privacy_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">Draft for review before publishing</span>
-<h1>Privacy policy</h1>
-<p class="lead">In simple, clear language, with no legal claims we have not verified.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
-<div class="legal"><h3>Data the app stores</h3><p>Your projects, items and numbers are saved on your device first (a local database). If you create an account, a copy is synced to it so you can restore it from any device.</p></div>
-<div class="legal"><h3>Account data</h3><p>When creating an account we ask for an email and a password. The email is verified and used to recover the account. Your phone number is optional and used only for contact.</p></div>
-<div class="legal"><h3>We do not sell your data</h3><p>We do not sell or share your personal data with any third party for advertising purposes.</p></div>
-<div class="legal"><h3>Account deletion</h3><p>You can delete your account and your data from inside the app at any time.</p></div>
-<div class="legal"><h3>Site data</h3><p>The site collects no personal data except what you send yourself in the contact form or the reviews form, and it is used only to reply to you or to publish your review with your approval. Messages are delivered through Web3Forms, which keeps them for 30 days then deletes them automatically.</p></div>
-<div class="legal"><h3>Contact</h3><p>Any request about your data can be sent to abdoserag100@gmail.com.</p></div>
+{legal_blocks(c['blocks'])}
 </div></section>
 '''
-page('privacy.html','privacy.html','WorkPilot privacy policy','WorkPilot privacy policy: what data is stored, how it is used, and how to delete your account.',privacy_body,'privacy.html')
+page('privacy.html','privacy.html',c['meta_title'],c['meta_desc'],privacy_body,'privacy.html')
 
 # ============ TERMS ============
+c = C['terms']
 terms_body = f'''
 <div class="phero"><div class="wrap">
-<span class="badge">Draft for review before publishing</span>
-<h1>Terms of use</h1>
-<p class="lead">Simple, fair rules for using the app and the site.</p>
+<span class="badge">{c['badge']}</span>
+<h1>{c['title']}</h1>
+<p class="lead">{c['lead']}</p>
 </div></div>
 <section style="padding-top:20px"><div class="wrap">
-<div class="legal"><h3>The app's purpose</h3><p>WorkPilot is a helper tool for pricing electrical work, preparing quotations and organizing projects. The final numbers and the responsibility for the quote given to the client belong to the user.</p></div>
-<div class="legal"><h3>Acceptable use</h3><p>The app and site are for lawful purposes only. Tampering with the app or impersonating WorkPilot's team is forbidden.</p></div>
-<div class="legal"><h3>Official distribution</h3><p>Download the app only from the official links on this site or our verified accounts. Redistributing the app under a different name is forbidden.</p></div>
-<div class="legal"><h3>Published content</h3><p>User reviews are moderated before publishing, and we only publish real reviews with their owners' approval.</p></div>
-<div class="legal"><h3>Changes</h3><p>These terms may be updated as the app evolves, and any important change will be announced on the site.</p></div>
+{legal_blocks(c['blocks'])}
 </div></section>
 '''
-page('terms.html','terms.html','WorkPilot terms of use','Terms of use for the WorkPilot app and website.',terms_body,'terms.html')
+page('terms.html','terms.html',c['meta_title'],c['meta_desc'],terms_body,'terms.html')
 
 print('ALL EN PAGES BUILT')
