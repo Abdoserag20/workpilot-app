@@ -216,6 +216,8 @@ gallery:
       caption: المهام والتذكيرات
     - img: settings.jpg
       caption: الإعدادات
+    - img: /assets/screenshots/2-cms-test-upload2.jpg
+      caption: صورة اختبار رفع من لوحة التحكم — تُحذف
   meta_title: معرض تطبيق WorkPilot | ورك بايلوت
   meta_desc: لقطات شاشة حقيقية من واجهات تطبيق WorkPilot الإصدار الحالي.
 about:
