@@ -1,8 +1,9 @@
 home:
   badge: An Arabic app for electricians and contractors
-  title_html: Price your work <em>right</em>,<br>from the first time
-  lead_html: WorkPilot records your job items (materials, labor, transport, waste allowance), calculates the real cost and your margin, and produces a tidy <b>PDF quotation</b> you can hand to the client
-    with confidence. Works <b>fully offline</b>, with your data synced to your account.
+  title_md: |-
+    Price your work *right*,
+    from the first time
+  lead_md: WorkPilot records your job items (materials, labor, transport, waste allowance), calculates the real cost and your margin, and produces a tidy **PDF quotation** you can hand to the client with confidence. Works **fully offline**, with your data synced to your account.
   cta_download: Download WorkPilot free
   cta_features: Explore the features
   mini1: Android
@@ -333,8 +334,12 @@ contact:
   box1_title: Official email
   box1_text: abdoserag100@gmail.com
   box2_title: Our official accounts
-  box2_html: 'TikTok: tiktok.com/@work.pilot2<br>Instagram: instagram.com/workpilot.app<br>Facebook: the WorkPilot ورك بايلوت page<br>Telegram: the WorkPilot channel (soon)<br>YouTube: <a href="https://youtube.com/@pyramidthefourth5688"
-    target="_blank" rel="noopener">Kahraba Pyramid channel</a> — educational content in the field with its own identity, separate from the app'
+  box2_md: |-
+    TikTok: tiktok.com/@work.pilot2
+    Instagram: instagram.com/workpilot.app
+    Facebook: the WorkPilot ورك بايلوت page
+    Telegram: the WorkPilot channel (soon)
+    YouTube: [Kahraba Pyramid channel](https://youtube.com/@pyramidthefourth5688) — educational content in the field with its own identity, separate from the app
   box3_title: A suggestion or complaint?
   box3_text: The same form receives suggestions and complaints, and every message is reviewed personally.
   meta_title: Contact WorkPilot

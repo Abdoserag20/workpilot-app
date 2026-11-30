@@ -21,12 +21,14 @@ collections:
       - name: badge
         label: الشارة
         widget: string
-      - name: title_html
-        label: 'العنوان الرئيسي (HTML مسموح: <em> و <br>)'
-        widget: string
-      - name: lead_html
-        label: 'الفقرة التمهيدية (HTML مسموح: <b>)'
-        widget: text
+      - name: title_md
+        label: العنوان الرئيسي
+        widget: markdown
+        hint: 'بدون أي أكواد: زر I يميّل الكلمة المميزة، والسطر الجديد يفصل سطرين.'
+      - name: lead_md
+        label: الفقرة التمهيدية
+        widget: markdown
+        hint: 'بدون أي أكواد: حدّد الكلمة واضغط B للتغميق.'
       - name: cta_download
         label: زر التحميل
         widget: string
@@ -539,9 +541,10 @@ collections:
       - name: box2_title
         label: 'صندوق 2: العنوان'
         widget: string
-      - name: box2_html
-        label: 'صندوق 2: المحتوى (HTML مسموح <br> و <a>)'
-        widget: text
+      - name: box2_md
+        label: 'صندوق 2: المحتوى'
+        widget: markdown
+        hint: كل حساب في سطر. زر اللينك (سلسلة) يضيف رابط بدون كود.
       - name: box3_title
         label: 'صندوق 3: العنوان'
         widget: string

@@ -2,6 +2,16 @@
 # -*- coding: utf-8 -*-
 # Arabic site builder. Content lives in content/ar.yml - edit via /admin/ (Sveltia CMS) or by hand.
 import os, yaml
+
+import re as _re, html as _html
+def md(text):
+    """Owner-edited markdown subset -> safe HTML. Escapes everything first,
+    then applies **bold**, *italic*, [text](https://link), newline -> <br>."""
+    t = _html.escape(text or '')
+    t = _re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    t = _re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
+    t = _re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    return t.replace('\n', '<br>')
 D = os.path.dirname(os.path.abspath(__file__))
 # Set to the final public origin before deploy; used for canonical/hreflang/sitemap.
 SITE_URL = 'https://abdoserag20.github.io/workpilot-app'
@@ -129,8 +139,8 @@ home_body = f'''
 <div class="hero"><div class="wrap">
 <div>
 <span class="badge">{h['badge']}</span>
-<h1>{h['title_html']}</h1>
-<p class="lead">{h['lead_html']}</p>
+<h1>{md(h['title_md'])}</h1>
+<p class="lead">{md(h['lead_md'])}</p>
 <div class="cta-row" id="download">
 <a class="btn" id="wp-dl-btn" href="https://github.com/Abdoserag20/workpilot-app/releases/latest" target="_blank" rel="noopener">{h['cta_download']}</a>
 <a class="btn ghost" href="features.html">{h['cta_features']}</a>
@@ -413,7 +423,7 @@ document.getElementById('wp-contact').addEventListener('submit', async function 
 <div>
 <div class="legal"><h3>{c['box1_title']}</h3><p>{c['box1_text']}</p></div>
 <div class="legal"><h3>{c['box2_title']}</h3>
-<p>{c['box2_html']}</p></div>
+<p>{md(c['box2_md'])}</p></div>
 <div class="legal"><h3>{c['box3_title']}</h3><p>{c['box3_text']}</p></div>
 </div>
 </div>
