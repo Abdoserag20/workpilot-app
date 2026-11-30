@@ -352,11 +352,11 @@ collections:
         - name: list
           label: أو قائمة نقط (بدل النص)
           widget: list
-          fields:
-          - name: item
+          required: false
+          field:
+            name: item
             label: نقطة
             widget: string
-          summary: '{{item}}'
         summary: '{{title}}'
       - name: meta_title
         label: عنوان الميتا SEO
@@ -428,11 +428,10 @@ collections:
       - name: job_opts
         label: اختيارات المهنة
         widget: list
-        fields:
-        - name: opt
+        field:
+          name: opt
           label: اختيار
           widget: string
-        summary: '{{opt}}'
       - name: lbl_rating
         label: حقل التقييم
         widget: string
@@ -581,11 +580,11 @@ collections:
         - name: list
           label: أو قائمة نقط (بدل النص)
           widget: list
-          fields:
-          - name: item
+          required: false
+          field:
+            name: item
             label: نقطة
             widget: string
-          summary: '{{item}}'
         summary: '{{title}}'
       - name: meta_title
         label: عنوان الميتا SEO
@@ -620,11 +619,11 @@ collections:
         - name: list
           label: أو قائمة نقط (بدل النص)
           widget: list
-          fields:
-          - name: item
+          required: false
+          field:
+            name: item
             label: نقطة
             widget: string
-          summary: '{{item}}'
         summary: '{{title}}'
       - name: meta_title
         label: عنوان الميتا SEO
