@@ -11,7 +11,7 @@ home:
   mini3: Free for now
   stat1_label: App downloads
   stat1_note: A real counter from the official download record (GitHub Releases); it counts downloads, not users
-  stat2_value: 1.0.2
+  stat2_value: 1.0.3
   stat2_label: Current version
   stat2_note: Android, direct APK install
   stat3_value: 100%
@@ -32,7 +32,7 @@ home:
     text: A handwritten quote weakens your position with the client, even when your work is excellent.
   solution_kicker: The solution
   solution_title: WorkPilot sets the math straight from the first item
-  solution_sub: Everything in the current 1.0.2 build, with no promises of features that do not exist yet.
+  solution_sub: Everything in the current 1.0.3 build, with no promises of features that do not exist yet.
   solution_cards:
   - icon: calc
     title: Point-based pricing
@@ -68,7 +68,7 @@ home:
   steps_link: See the full walkthrough
   shots_kicker: From inside the app
   shots_title: Real screens, not stock images
-  shots_sub: A gallery of the actual 1.0.2 interfaces. Every shot is taken from the app itself.
+  shots_sub: A gallery of the actual 1.0.3 interfaces. Every shot is taken from the app itself.
   shots:
   - img: projects-list.jpg
     alt: Projects screen in WorkPilot
@@ -79,7 +79,7 @@ home:
   - img: pdf-quote.jpg
     alt: Final PDF quotation in WorkPilot
     caption: The final quotation
-  hero_alt: WorkPilot home dashboard from version 1.0.2
+  hero_alt: WorkPilot home dashboard from version 1.0.3
   shots_link: Full gallery
   reviews_kicker: User reviews
   reviews_title: Real experiences, coming soon
@@ -110,7 +110,7 @@ home:
 features:
   badge: All of this exists in the current build
   title: WorkPilot features
-  lead: The actual functions of version 1.0.2, with no feature that does not exist or is untested.
+  lead: The actual functions of version 1.0.3, with no feature that does not exist or is untested.
   cards:
   - icon: calc
     title: Electrical work cost estimating
@@ -156,7 +156,7 @@ features:
 how:
   badge: A visual step-by-step walkthrough
   title: How does WorkPilot work?
-  lead: From entering the first item until the final quotation reaches the client. Final shots are taken from the actual 1.0.2 build.
+  lead: From entering the first item until the final quotation reaches the client. Final shots are taken from the actual 1.0.3 build.
   steps:
   - title: Sign in or create an account
     text: With your email and password. The app works offline; the account lets you sync your work.
@@ -174,7 +174,7 @@ how:
   meta_title: How WorkPilot works
   meta_desc: A step-by-step walkthrough of WorkPilot from creating a project to producing a PDF quotation.
 gallery:
-  badge: Real interfaces from version 1.0.2
+  badge: Real interfaces from version 1.0.3
   title: App gallery
   lead: Every shot here is from the actual app. No image may suggest an interface or function that does not exist.
   items:
@@ -244,7 +244,7 @@ about:
 faq:
   badge: Answers from the current build
   title: Frequently asked questions
-  lead: Every answer here is verified against the actual 1.0.2 build, with no guessing about privacy or pricing.
+  lead: Every answer here is verified against the actual 1.0.3 build, with no guessing about privacy or pricing.
   items:
   - q: What is WorkPilot?
     a: 'An Arabic Android app for pricing electrical work: it records job items (materials, labor, transport, waste allowance), calculates the real cost and margin, and produces a tidy PDF quotation.'
