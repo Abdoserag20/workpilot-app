@@ -11,7 +11,7 @@ home:
   mini3: مجاني حاليًا
   stat1_label: تحميل للتطبيق
   stat1_note: عداد حقيقي من سجل التحميلات الرسمي (GitHub Releases)، بيحسب مرات التحميل مش عدد المستخدمين
-  stat2_value: 1.0.2
+  stat2_value: 1.0.3
   stat2_label: الإصدار الحالي
   stat2_note: أندرويد، تثبيت مباشر APK
   stat3_value: 100%
